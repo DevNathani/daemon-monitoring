@@ -1,0 +1,12 @@
+[Unit]
+Description=Run The Daemon SSH metrics collector periodically
+
+[Timer]
+OnBootSec=10s
+OnUnitActiveSec=5s
+AccuracySec=1s
+Unit=daemon-ssh-metrics.service
+
+[Install]
+WantedBy=timers.target
+

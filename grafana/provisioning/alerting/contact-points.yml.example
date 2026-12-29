@@ -1,0 +1,17 @@
+# Optional Grafana Contact Point provisioning example.
+# Copy to contact-points.yml and configure GF_SMTP_* environment variables
+# on the grafana service in docker-compose.yml when ready to send emails.
+
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: daemon-admin
+    receivers:
+      - uid: daemon-admin-email
+        type: email
+        disableResolveMessage: false
+        settings:
+          addresses: admin@example.com
+          singleEmail: true
+
